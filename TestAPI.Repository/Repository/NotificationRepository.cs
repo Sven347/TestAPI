@@ -31,7 +31,8 @@ namespace TestAPI.Repository.Repository
             if (typeId.HasValue)
                 query = query.Where(n => n.NotificationTypeId == typeId);
 
-
+            //making changes
+            //sample changes
             return await query.ToListAsync();
         }
 
