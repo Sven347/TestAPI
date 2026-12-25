@@ -5,9 +5,9 @@ name: .NET
 
 on:
   push:
-    branches: [ "master" ]
+    branches: [ "master", "dev" ]
   pull_request:
-    branches: [ "master" ]
+    branches: [ "master", "dev" ]
 
 jobs:
   build:
@@ -26,3 +26,12 @@ jobs:
       run: dotnet build --no-restore
     - name: Test
       run: dotnet test --no-build --verbosity normal
+    - name: Zip build output
+      working-directory: TestAPI/bin/Debug/net8.0
+      run: zip -r "$GITHUB_WORKSPACE/TestAPI.zip" .
+    - name: Upload build ZIP
+      uses: actions/upload-artifact@v4
+      with:
+        name: TestAPI-build
+        path: TestAPI.zip
+        if-no-files-found: error
